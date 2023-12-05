@@ -111,9 +111,12 @@ post = {
 
 ```
 
+### Setup 2
 Once you are ready with the post object, you can use $refs to set the values on the edit form. 
 
 ```
 $refs.editForm.setFormValues(post)
 ```
+
+Once you set the values based on the id these values will automatically send an update query to Wordpress Rest API. 
 
