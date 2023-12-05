@@ -7,6 +7,7 @@ import { WpForm } from "bravewp";
 ```
 
 ```
+components : {WpForm}
 ```
 
 Step 2 : Create form Configuration. 
@@ -103,14 +104,15 @@ These fields should match the fields on the form.
 
 ```
 post = {
-      id:1, 
-      title : "shishir"
-      description : "Developer of BraveWP"
-}
+          id:1, 
+          title : "shishir"
+          description : "Developer of BraveWP"
+       }
 
-``
+```
 
 Once you are ready with the post object, you can use $refs to set the values on the edit form. 
+
 ```
 $refs.editForm.setFormValues(post)
 ```
