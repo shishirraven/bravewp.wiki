@@ -90,3 +90,12 @@ Step 3 : Use on Template.
               >
 </WpForm>
 ```
+
+
+## How to set up the Edit form. 
+
+You can automatically set the value of edit form by accessing setFormValues function using refs as shown below.
+
+```
+$refs.editForm.setFormValues(post)
+```
