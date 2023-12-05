@@ -1,5 +1,7 @@
 # WP Form
 
+## Add Form
+
 Step 1 : Include the Component 
 
 ```
@@ -96,6 +98,8 @@ Step 3 : Use on Template.
 ## How to set up the Edit form. 
 
 You can automatically set the value of edit form by accessing setFormValues function using refs as shown below.
+
+> You can reuse the add form also as edit form by just setting the form values using setFormValues function - ($refs.editForm.setFormValues(post))
 
 ### Step 1 
 
