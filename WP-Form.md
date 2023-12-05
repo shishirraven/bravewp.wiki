@@ -96,6 +96,22 @@ Step 3 : Use on Template.
 
 You can automatically set the value of edit form by accessing setFormValues function using refs as shown below.
 
+### Step 1 
+
+Create an object that will contain the data that you wish to set on the form. It could be something like. 
+These fields should match the fields on the form. 
+
+```
+post = {
+      id:1, 
+      title : "shishir"
+      description : "Developer of BraveWP"
+}
+
+``
+
+Once you are ready with the post object, you can use $refs to set the values on the edit form. 
 ```
 $refs.editForm.setFormValues(post)
 ```
+
