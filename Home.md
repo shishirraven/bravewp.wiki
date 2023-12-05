@@ -32,7 +32,7 @@ npm install bravewp
 
 ```
 
-## Sample Scripit part. 
+## Sample Script 
 
 ```
 <script>
