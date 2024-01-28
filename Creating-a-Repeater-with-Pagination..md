@@ -459,7 +459,7 @@ Hello
 ```
 ## in computed
 
-```vue
+```js
  computed: {
     post_filters: function () {
       return {
