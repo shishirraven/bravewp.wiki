@@ -440,7 +440,7 @@ Hello
 ```
 # Adding Simple Attributes to filter the records. 
 
-On Repeater
+## On Repeater Component. 
 ```vue
 <WpRepeater
                   content-type="media"
@@ -457,7 +457,18 @@ On Repeater
                   v-on:totalitems="totalItems = $event"
                 >
 ```
+## in computed
 
+```vue
+ computed: {
+    post_filters: function () {
+      return {
+        media_type: this.media_type,
+      };
+    }, // post_filters
+  },
+
+```
 
 
 
