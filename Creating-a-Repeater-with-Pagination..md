@@ -438,3 +438,26 @@ Hello
   </style>
   
 ```
+# Adding Simple Attributes to filter the records. 
+
+On Repeater
+```vue
+<WpRepeater
+                  content-type="media"
+                  ref="wprepeater"
+                  v-slot="{ post }"
+                  :simpleAttributes="post_filters"
+                  wrapperElement="div"
+                  class="d-flex flex-wrap gap-3 m-2"
+                  @isloading="loading = true"
+                  @isloaded="loading = false"
+                  :perpage="perpage"
+                  :page="page"
+                  v-on:totalpages="totalpages = $event"
+                  v-on:totalitems="totalItems = $event"
+                >
+```
+
+
+
+
