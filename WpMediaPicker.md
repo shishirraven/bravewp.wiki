@@ -2,7 +2,7 @@
 ![image](https://github.com/shishirraven/bravewp/assets/4470383/6743d20a-ff21-4d6e-8ab7-3ec76cd3aeea)
 
 
-WpMediaPicker opens a MediaPickerPage where you can upload or Select and Image or other Media in a Dialog box. 
+WpMediaPicker opens a "Media Picker Dialog" where you can upload or Select and Image or other Media in a Dialog box. 
 
 
 On Template 
