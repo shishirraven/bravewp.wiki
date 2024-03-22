@@ -22,3 +22,10 @@ export default {
   components : {WpFilePicker,WpMediaRender},
 ...
 ```
+
+## Props
+
+| Name               | Type     | Description                                                |
+|--------------------|----------|------------------------------------------------------------|
+| `allowed_media_type` | String   | Specifies the allowed media types for the component. It can be one of the following: `image`, `audio`, or `video`. |
+| `v-model`            | Any      | Represents the model value used by the component. This prop allows using `v-model` directive to bind data to the component. |
