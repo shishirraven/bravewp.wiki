@@ -15,8 +15,7 @@ On Script.
 
 ```
 <script>
-import WpFilePicker from "@/components/wp/WpFilePicker.vue";
-import WpMediaRender from "@/components/wp/WpMediaRender.vue";
+import {WpFilePicker,WpMediaRender} from "bravevue";
 
 export default {
   components : {WpFilePicker,WpMediaRender},
