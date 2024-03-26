@@ -42,3 +42,33 @@ Example.
       </button>
     </WpFilePicker>
 ```
+
+Example 2 - Clickable preview with Style Classes. 
+
+![image](https://github.com/shishirraven/bravewp/assets/4470383/735858bf-a423-49b3-8105-8924f07ba0b1)
+
+```
+
+      <WpFilePicker
+        allowed_media_type="image"
+        v-model="value"
+        v-slot="{ show }"
+      >
+        <!-- tailwind button -->
+        <div class="flex m-5 gap-3">
+          <WpMediaRender
+            @click="show()"
+            v-if="value && value.id"
+            class="w-12 border cursor-pointer border-white"
+            :mediaId="value.id"
+            :key="value"
+          ></WpMediaRender>
+          <button
+            @click="show()"
+            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer"
+          >
+            Select Media
+          </button>
+        </div>
+      </WpFilePicker>
+```
