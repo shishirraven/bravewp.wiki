@@ -475,6 +475,12 @@ Hello
 > To enable the Sorting for Meta fields please read the following. 
  [https://github.com/shishirraven/bravewp/wiki/1.-Setup#setting-up-the-cpt-for-enabling-sorting-for-meta-fields](https://github.com/shishirraven/bravewp/wiki/1.-Setup#setting-up-the-cpt-for-enabling-sorting-for-meta-fields)
 
+Import WpSort from the BraveWp library. 
+
+```
+import { WpSort } from "bravewp";
+```
+
 ```
 <WpSort
                   :fields="[
@@ -499,6 +505,28 @@ Hello
                   class="d-inline-block"
                 />
 ```
+
+Then you need to set the v-model used like in the example above "sortBy" to the Repeater
+
+```
+  <WpRepeater
+              content-type="quote-group"
+              v-slot="{ post, deleteById }"
+              :perpage="perpage"
+              :page="page"
+              ref="repeaterq"
+              wrapperElement="tbody"
+              @isloading="loading = true"
+              @isloaded="loading = false"
+              :simpleAttributes="post_filters"
+              :orderBy="sortBy"
+              v-on:totalpages="totalpages = $event"
+              v-on:totalitems="totalItems = $event"
+            >
+```
+![image](https://github.com/shishirraven/bravewp/assets/4470383/98174bdb-f26b-4a2d-854f-6aa7a7d5d8e9)
+
+
 
 
 
