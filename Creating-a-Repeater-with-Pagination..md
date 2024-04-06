@@ -470,5 +470,32 @@ Hello
 
 ```
 
+# WpSort - To show and interface to make the columns sortable in the Listing. 
+
+```
+<WpSort
+                  :fields="[
+                    {
+                      fieldKey: 'title',
+                      fieldName: 'Title',
+                    },
+                    {
+                      fieldKey: 'account_phonenumber',
+                      fieldName: 'Account Phone Number',
+                    },
+                    {
+                      fieldKey: 'quote_status_id',
+                      fieldName: 'Quote Status',
+                    },
+                    {
+                      fieldKey: 'quote_type',
+                      fieldName: 'Quote Type',
+                    },
+                  ]"
+                  v-model="sortBy"
+                  class="d-inline-block"
+                />
+```
+
 
 
