@@ -472,6 +472,9 @@ Hello
 
 # WpSort - To show and interface to make the columns sortable in the Listing. 
 
+> To enable the Sorting for Meta fields please read the following. 
+ [https://github.com/shishirraven/bravewp/wiki/1.-Setup#setting-up-the-cpt-for-enabling-sorting-for-meta-fields](https://github.com/shishirraven/bravewp/wiki/1.-Setup#setting-up-the-cpt-for-enabling-sorting-for-meta-fields)
+
 ```
 <WpSort
                   :fields="[
