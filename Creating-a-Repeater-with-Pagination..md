@@ -544,9 +544,106 @@ How to Setup the Brave Filters.
       },
 ```
 
-## Step 2 
+## Step 2 - In computed Call ParseConditions to generate condiation. 
 
+```
+  computed: {
+    parseConditions() {
+      return this.processTree(this.filters);
+    },
+```
 
+## Step 3 : Add ProcessTree function to the Methods. 
+
+```
+  processTree(filters) {
+      var node = {};
+      var conditionMap = {
+        Is: "=",
+        "Is not": "!=",
+        Contains: "LIKE",
+        "Does not contain": "NOT LIKE",
+        "Starts with": "REGEXP",
+        "Ends with": "REGEXP",
+        "Is Empty": "=",
+        "Is not Empty": "!=",
+      };
+      node.relation = filters.relation;
+      // node.relation = filters.relation;
+
+      for (let index = 0; index < filters.conditions.length; index++) {
+        const element = filters.conditions[index];
+        if (element.type == "BraveFilterCondition") {
+          //node[index]["relation"] = element.data.relation;
+          var value = element.data.value;
+          if (
+            element.data.compare.name == "LIKE" ||
+            element.data.compare.name == "NOT LIKE"
+          ) {
+            value = "%" + value + "%";
+          }
+          if (element.data.compare.name == "Starts with") {
+            value = "^" + value;
+
+            //
+          }
+          if (element.data.compare.name == "Ends with") {
+            value = value + "$";
+          }
+          if (element.data.compare.name == "Is Empty") {
+            value = "";
+          }
+          if (element.data.compare.name == "Is not Empty") {
+            value = "";
+          }
+          node[index] = {
+            key: element.data.field.key,
+            compare: conditionMap[element.data.compare.name],
+            value: value,
+          };
+        }
+        if (element.type == "BraveFilterGroup") {
+          node[index] = this.processTree(element.data);
+        }
+      } // end for
+      // node.push(conditions);
+      return node;
+    },
+```
+
+## Step 4 : On the Repeater set prop :conditions as follows. 
+
+```
+ <WpRepeater
+          :conditions="parseConditions"
+        >
+```
+
+## Step 5 : Use BraveFilter component with props fileds 
+
+```
+<BraveFilter
+    v-model="filters"
+    :fields="[
+          {
+            key: "title",
+            name: "Quote Name",
+            type: "String",
+          },
+          {
+            key: "quote_type",
+            name: "Quote Type",
+            type: "number",
+          },
+          {
+            name: "Account",
+            key: "account",
+            type: "select",
+            value: [],
+          },
+        ]"
+></BraveFilter>
+```
 
 
 
