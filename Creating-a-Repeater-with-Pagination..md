@@ -528,5 +528,31 @@ Then you need to set the v-model used like in the example above "sortBy" to the 
 
 
 
+# BraveFilter
+
+## What 
+Brave filter allows you to build complex queries with or and to get Data from REST it is a system that Creates a JSON Conditional Tree which can then be passed to Wordpress Rest framework to filter out the data and get specific Results. 
+
+How to Setup the Brave Filters. 
+
+## Step 1 - Create a Data Variable in Vue. 
+
+```
+     filters: {
+        relation: "or",
+        conditions: [],
+      },
+```
+
+## Step 2 
+
+
+
+
+
+
+
+
+
 
 
