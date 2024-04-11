@@ -26,7 +26,7 @@ Title
      name: "Quote Name",
      key: "title",
      inputType: "TextField",
-     dataType : "String"
+     dataType : "String",
      value: ""
 },
 {
@@ -47,7 +47,7 @@ Title
 },
 {
     filterType : "MetaField",
-    dataType : "Number"
+    dataType : "Number",
     name: "Quote Status",
     key: "quote_status_id",
     inputType: "SelectField",
