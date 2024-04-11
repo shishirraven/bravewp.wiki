@@ -676,26 +676,65 @@ function rest_api_filter_add_filter_param( $args, $request ) {
 
 ```
 <BraveFilter
-    v-model="filters"
-    :fields="[
-          {
-            key: "title",
-            name: "Quote Name",
-            type: "String",
-          },
-          {
-            key: "quote_type",
-            name: "Quote Type",
-            type: "number",
-          },
-          {
-            name: "Account",
-            key: "account",
-            type: "select",
-            value: [],
-          },
-        ]"
-></BraveFilter>
+                  v-model="filters"
+                  v-model:wp_conditions="conditions"
+                  :fields="[
+                    {
+                      filterType: 'MetaField',
+                      dataType: 'Number',
+                      name: 'Quote Status',
+                      key: 'quote_status_id',
+                      inputType: 'SelectField',
+                      options: [
+                        { value: 1488, label: 'lost' },
+                        { value: 1487, label: 'won' },
+                      
+                      ],
+                      value: '',
+                    },
+                    {
+                      filterType: 'Basic',
+                      name: 'Quote Name',
+                      key: 'title',
+                      inputType: 'TextField',
+                      dataType: 'String',
+                      value: '',
+                    },
+
+                    {
+                      filterType: 'MetaField',
+                      dataType: 'String',
+                      name: 'Quote Type',
+                      key: 'quote_type',
+                      inputType: 'SelectField',
+                      options: [
+                        { value: 'account', label: 'Account' },
+                        {
+                          value: 'standalone',
+                          label:
+                            'Standalone ( not associated with an account )',
+                        },
+                      ],
+                      value: '',
+                    },
+                    {
+                      filterType: 'MetaField',
+                      dataType: 'String',
+                      name: 'Quote Type',
+                      key: 'quote_type',
+                      inputType: 'RadioField',
+                      options: [
+                        { value: 'account', label: 'Account' },
+                        {
+                          value: 'standalone',
+                          label:
+                            'Standalone ( not associated with an account )',
+                        },
+                      ],
+                      value: '',
+                    },
+                  ]"
+                ></BraveFilter>
 ```
 
 
