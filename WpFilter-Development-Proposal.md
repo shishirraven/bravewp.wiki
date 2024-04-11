@@ -23,8 +23,8 @@
 Title 
 {
      filterType : "Basic",
-     fieldName: "Quote Name",
-     fieldKey: "title",
+     name: "Quote Name",
+     key: "title",
      inputType: "TextField",
      dataType : "String"
      value: ""
@@ -32,34 +32,34 @@ Title
 {
      filterType : "Taxonomy",
      dataType : "String"
-     fieldName: "Accounts",
-     fieldKey: "wf_account_type",
-     fieldType: "WpTaxonomy",
+     name: "Accounts",
+     key: "wf_account_type",
+     inputType: "WpTaxonomy",
      value: []
 },
 {
      filterType : "MetaField",
      dataType : "String"
-     fieldName: "Sales Order (SO)",
-     fieldKey: "sales_order",
-     fieldType: "TextField",
+     name: "Sales Order (SO)",
+     key: "sales_order",
+     inputType: "TextField",
      value: ""
 },
 {
     filterType : "MetaField",
     dataType : "Number"
-    fieldName: "Quote Status",
-    fieldKey: "quote_status_id",
-    fieldType: "SelectField",
+    name: "Quote Status",
+    key: "quote_status_id",
+    inputType: "SelectField",
     options: [],
     value: ""
 },
 {
     filterType : "MetaField",
     dataType : "RadioField",
-    fieldName: "Quote Type",
-    fieldKey: "quote_type",
-    fieldType: "RadioField",
+    name: "Quote Type",
+    key: "quote_type",
+    inputType: "RadioField",
      options: [
             	{ value: "account", label: "Account" },
             	{
@@ -72,9 +72,9 @@ Title
 {
     filterType : "MetaField",
     dataType : "RadioField",
-    fieldName: "Account",
-    fieldKey: "wf_account",
-    fieldType: "SelectField",
+    name "Account",
+    key: "wf_account",
+    inputType: "SelectField",
     options: [{ value: "bg-red-700", label: "Red Color" }],
     value: ""
 },
