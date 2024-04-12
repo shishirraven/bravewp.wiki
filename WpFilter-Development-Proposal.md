@@ -82,3 +82,9 @@ Title
 
 
 ![image](https://github.com/shishirraven/bravewp/assets/4470383/05ba2380-cc52-47c5-b631-c4cfe1a52497)
+
+## How to filter the queries by the Author. 
+
+``
+GET /wp-json/wp/v2/posts?author=1,2
+``
