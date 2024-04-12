@@ -480,6 +480,15 @@ Import WpSort from the BraveWp library.
 ```
 import { WpSort } from "bravewp";
 ```
+Create a data variable in data() as following. 
+
+```
+    sortBy: {
+        fieldKey: "title",
+        direction: "asc",
+      },
+```
+
 
 ```
 <WpSort
