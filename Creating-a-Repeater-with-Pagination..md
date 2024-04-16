@@ -745,8 +745,7 @@ function rest_api_filter_add_filter_param( $args, $request ) {
                   ]"
                 ></BraveFilter>
 ```
-
-
+## Step 6 : Using the Brave filter inside a BraveDrop Menu to appear like the following. 
 
 
 
