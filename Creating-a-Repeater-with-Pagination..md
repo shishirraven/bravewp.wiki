@@ -540,7 +540,13 @@ Then you need to set the v-model used like in the example above "sortBy" to the 
 # BraveFilter
 
 ## What 
+
+![image](https://github.com/shishirraven/bravewp/assets/4470383/993f6103-b217-442e-aa93-86029366c319)
+
+
 Brave filter allows you to build complex queries with or and to get Data from REST it is a system that Creates a JSON Conditional Tree which can then be passed to Wordpress Rest framework to filter out the data and get specific Results. 
+
+
 
 ## How to enable the Meta fields to work on filters. 
 By default we can't pass meta filters so we need to setup wordpress to make our filters work here is what we need to add to our plugin to enable it. 
@@ -606,74 +612,9 @@ function rest_api_filter_add_filter_param( $args, $request ) {
       },
 ```
 
-### Step 2 - In computed Call ParseConditions to generate condiation. 
 
-```
-  computed: {
-    parseConditions() {
-      return this.processTree(this.filters);
-    },
-```
 
-### Step 3 : Add ProcessTree function to the Methods. 
-
-```
-  processTree(filters) {
-      var node = {};
-      var conditionMap = {
-        Is: "=",
-        "Is not": "!=",
-        Contains: "LIKE",
-        "Does not contain": "NOT LIKE",
-        "Starts with": "REGEXP",
-        "Ends with": "REGEXP",
-        "Is Empty": "=",
-        "Is not Empty": "!=",
-      };
-      node.relation = filters.relation;
-      // node.relation = filters.relation;
-
-      for (let index = 0; index < filters.conditions.length; index++) {
-        const element = filters.conditions[index];
-        if (element.type == "BraveFilterCondition") {
-          //node[index]["relation"] = element.data.relation;
-          var value = element.data.value;
-          if (
-            element.data.compare.name == "LIKE" ||
-            element.data.compare.name == "NOT LIKE"
-          ) {
-            value = "%" + value + "%";
-          }
-          if (element.data.compare.name == "Starts with") {
-            value = "^" + value;
-
-            //
-          }
-          if (element.data.compare.name == "Ends with") {
-            value = value + "$";
-          }
-          if (element.data.compare.name == "Is Empty") {
-            value = "";
-          }
-          if (element.data.compare.name == "Is not Empty") {
-            value = "";
-          }
-          node[index] = {
-            key: element.data.field.key,
-            compare: conditionMap[element.data.compare.name],
-            value: value,
-          };
-        }
-        if (element.type == "BraveFilterGroup") {
-          node[index] = this.processTree(element.data);
-        }
-      } // end for
-      // node.push(conditions);
-      return node;
-    },
-```
-
-### Step 4 : On the Repeater set prop :conditions as follows. 
+### Step 2 : On the Repeater set prop :conditions as follows. 
 
 ```
  <WpRepeater
@@ -681,71 +622,71 @@ function rest_api_filter_add_filter_param( $args, $request ) {
         >
 ```
 
-### Step 5 : Use BraveFilter component with props fileds 
+### Step 3 : Use BraveFilter component with props fileds 
 
 ```
 <BraveFilter
-                  v-model="filters"
-                  v-model:wp_conditions="conditions"
-                  :fields="[
-                    {
-                      filterType: 'MetaField',
-                      dataType: 'Number',
-                      name: 'Quote Status',
-                      key: 'quote_status_id',
-                      inputType: 'SelectField',
-                      options: [
-                        { value: 1488, label: 'lost' },
-                        { value: 1487, label: 'won' },
-                      
-                      ],
-                      value: '',
-                    },
-                    {
-                      filterType: 'Basic',
-                      name: 'Quote Name',
-                      key: 'title',
-                      inputType: 'TextField',
-                      dataType: 'String',
-                      value: '',
-                    },
+                      v-model="filters"
+                      v-model:wp_conditions="conditions"
+                      :fields="[
+                        {
+                          filterType: 'MetaField',
+                          dataType: 'Number',
+                          name: 'Quote Status',
+                          key: 'quote_status_id',
+                          inputType: 'SelectField',
+                          options: [
+                            { value: 1488, label: 'lost' },
+                            { value: 1487, label: 'won' },
+                          ],
+                          value: '',
+                        },
+                        {
+                          filterType: 'Basic',
+                          name: 'Quote Name',
+                          key: 'title',
+                          inputType: 'TextField',
+                          dataType: 'String',
+                          value: '',
+                        },
 
-                    {
-                      filterType: 'MetaField',
-                      dataType: 'String',
-                      name: 'Quote Type',
-                      key: 'quote_type',
-                      inputType: 'SelectField',
-                      options: [
-                        { value: 'account', label: 'Account' },
                         {
-                          value: 'standalone',
-                          label:
-                            'Standalone ( not associated with an account )',
+                          filterType: 'MetaField',
+                          dataType: 'String',
+                          name: 'Quote Type',
+                          key: 'quote_type',
+                          inputType: 'SelectField',
+                          options: [
+                            { value: 'account', label: 'Account' },
+                            {
+                              value: 'standalone',
+                              label:
+                                'Standalone ( not associated with an account )',
+                            },
+                          ],
+                          value: '',
                         },
-                      ],
-                      value: '',
-                    },
-                    {
-                      filterType: 'MetaField',
-                      dataType: 'String',
-                      name: 'Quote Type',
-                      key: 'quote_type',
-                      inputType: 'RadioField',
-                      options: [
-                        { value: 'account', label: 'Account' },
                         {
-                          value: 'standalone',
-                          label:
-                            'Standalone ( not associated with an account )',
+                          filterType: 'MetaField',
+                          dataType: 'String',
+                          name: 'Quote Type',
+                          key: 'quote_type',
+                          inputType: 'RadioField',
+                          options: [
+                            { value: 'account', label: 'Account' },
+                            {
+                              value: 'standalone',
+                              label:
+                                'Standalone ( not associated with an account )',
+                            },
+                          ],
+                          value: '',
                         },
-                      ],
-                      value: '',
-                    },
-                  ]"
-                ></BraveFilter>
+                      ]"
+                    ></BraveFilter>
 ```
-## Step 6 : Using the Brave filter inside a BraveDrop Menu to appear like the following. 
+## Using the Brave filter inside a BraveDrop Menu to appear like the following. 
+![image](https://github.com/shishirraven/bravewp/assets/4470383/af6cb619-025a-4e5b-98d9-e4938e943825)
 
 ```
  <BraveDropMenu ref="dropmenu2" class="me-3">
