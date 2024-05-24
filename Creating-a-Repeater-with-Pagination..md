@@ -610,6 +610,7 @@ function rest_api_filter_add_filter_param( $args, $request ) {
         relation: "or",
         conditions: [],
       },
+     conditions : []
 ```
 
 
@@ -618,7 +619,7 @@ function rest_api_filter_add_filter_param( $args, $request ) {
 
 ```
  <WpRepeater
-          :conditions="parseConditions"
+          :conditions="conditions"
         >
 ```
 
