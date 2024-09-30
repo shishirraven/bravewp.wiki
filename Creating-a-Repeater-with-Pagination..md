@@ -1,3 +1,17 @@
+# Pagination Basic. 
+
+```
+ <WpRepeater
+                content-type="popular-app"
+                v-slot="{ post, deleteItem, deleteById }"
+                 :perpage="100"
+              >
+{{post}}
+ </WpRepeater>
+```
+
+
+
 ```
 <template>
     
