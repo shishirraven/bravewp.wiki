@@ -781,6 +781,78 @@ function rest_api_filter_add_filter_param( $args, $request ) {
               </BraveDropMenu>
 ```
 
+# Static Condition Accepted by Filter. 
+
+```
+[
+  {
+    "type": "BraveFilterGroup",
+    "data": {
+      "relation": "or",
+      "conditions": [
+        {
+          "type": "BraveFilterCondition",
+          "data": {
+            "field": {
+              "key": "first_name",
+              "name": "First Name",
+              "type": "String"
+            },
+            "compare": { "name": "Contains" },
+            "value": "Shishir"
+          }
+        },
+        {
+          "type": "BraveFilterCondition",
+          "data": {
+            "field": {
+              "key": "first_name",
+              "name": "First Name",
+              "type": "String"
+            },
+            "compare": { "name": "Contains" },
+            "value": "Sameer"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "BraveFilterGroup",
+    "data": {
+      "relation": "or",
+      "conditions": [
+        {
+          "type": "BraveFilterCondition",
+          "data": {
+            "field": {
+              "key": "first_name",
+              "name": "First Name",
+              "type": "String"
+            },
+            "compare": { "name": "Contains" },
+            "value": "Aaron"
+          }
+        },
+        {
+          "type": "BraveFilterCondition",
+          "data": {
+            "field": {
+              "key": "first_name",
+              "name": "First Name",
+              "type": "String"
+            },
+            "compare": { "name": "Contains" },
+            "value": "David"
+          }
+        }
+      ]
+    }
+  }
+]
+
+```
+
 
 
 
